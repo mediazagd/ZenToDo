@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenTodo - Elegant Tasks</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-glow"></div>
+        <!-- <i class="fa-solid fa-square-check logo-icon"></i> -->
+        <img src="./icons/icon-32.png" class="logo-icon" alt="Task">
+      </div>
+      <div class="title-area">
+        <h1>ZenToDo</h1>
+        <p class="subtitle">Organiza tu día con calma</p>
+      </div>
+    </header>
+
+    <!-- Input Area -->
+    <div class="input-section">
+      <form id="todo-form" autocomplete="off">
+        <div class="input-wrapper">
+          <input type="text" id="todo-input" placeholder="Escribe una nueva tarea..." maxlength="80" required>
+          <button type="submit" id="add-btn" aria-label="Agregar tarea">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Task List Area -->
+    <main class="list-section">
+      <ul id="todo-list" class="todo-list">
+        <!-- Las tareas se inyectarán dinámicamente aquí -->
+      </ul>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon-glow"></div>
+        <i class="fa-solid fa-feather empty-icon"></i>
+        <p class="empty-title">Todo despejado</p>
+        <p class="empty-desc">No tienes tareas pendientes para hoy.</p>
+      </div>
+    </main>
+
+    <!-- Footer Stats / Clean -->
+    <footer class="app-footer">
+      <span class="stats-counter" id="stats-counter">0 pendientes</span>
+      <button id="clear-all-btn" class="clear-all-btn">
+        <i class="fa-solid fa-broom"></i> Limpiar todo
+      </button>
+    </footer>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="popup.js"></script>
+</body>
+
+</html>
