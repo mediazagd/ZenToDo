@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const todoList = document.getElementById('todo-list');
   const emptyState = document.getElementById('empty-state');
   const statsCounter = document.getElementById('stats-counter');
-  const clearAllBtn = document.getElementById('clear-all-btn');
+  const clearCompletedBtn = document.getElementById('clear-all-btn');
 
   // In-memory Array of Tasks
   let tasks = [];
@@ -47,11 +47,90 @@ document.addEventListener('DOMContentLoaded', () => {
           console.error('Error writing to localStorage:', e);
         }
       }
+    },
+
+    getTheme: function(callback) {
+      if (this.isExtension) {
+        chrome.storage.local.get({ theme: 'system' }, (result) => {
+          callback(result.theme);
+        });
+      } else {
+        try {
+          const stored = localStorage.getItem('zentodo_theme');
+          callback(stored || 'system');
+        } catch (e) {
+          console.error('Error reading theme from localStorage:', e);
+          callback('system');
+        }
+      }
+    },
+
+    setTheme: function(themeValue, callback) {
+      if (this.isExtension) {
+        chrome.storage.local.set({ theme: themeValue }, () => {
+          if (callback) callback();
+        });
+      } else {
+        try {
+          localStorage.setItem('zentodo_theme', themeValue);
+          if (callback) callback();
+        } catch (e) {
+          console.error('Error writing theme to localStorage:', e);
+        }
+      }
+    }
+  };
+
+  // Theme Manager to handle System/Light/Dark switching and persistence
+  const ThemeManager = {
+    currentTheme: 'system',
+    buttons: {
+      system: document.getElementById('theme-btn-system'),
+      light: document.getElementById('theme-btn-light'),
+      dark: document.getElementById('theme-btn-dark')
+    },
+
+    init: function() {
+      // Load saved theme preference
+      Storage.getTheme((theme) => {
+        this.setTheme(theme);
+      });
+
+      // Add click listeners to switcher buttons
+      Object.keys(this.buttons).forEach(themeName => {
+        const btn = this.buttons[themeName];
+        if (btn) {
+          btn.addEventListener('click', () => {
+            this.setTheme(themeName);
+            Storage.setTheme(themeName);
+          });
+        }
+      });
+    },
+
+    setTheme: function(theme) {
+      this.currentTheme = theme;
+      
+      // Update HTML attribute
+      document.documentElement.setAttribute('data-theme', theme);
+
+      // Update button active state
+      Object.keys(this.buttons).forEach(themeName => {
+        const btn = this.buttons[themeName];
+        if (btn) {
+          if (themeName === theme) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+      });
     }
   };
 
   // Initialize Application
   function init() {
+    ThemeManager.init();
     Storage.get((loadedTasks) => {
       tasks = loadedTasks;
       renderTasks();
@@ -75,11 +154,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tasks.length === 0) {
       emptyState.style.display = 'flex';
       todoList.style.display = 'none';
-      clearAllBtn.style.display = 'none';
+      clearCompletedBtn.style.display = 'none';
     } else {
       emptyState.style.display = 'none';
       todoList.style.display = 'flex';
-      clearAllBtn.style.display = 'flex';
+      
+      // Only show the clear button if there are completed tasks
+      const hasCompleted = tasks.some(t => t.completed);
+      clearCompletedBtn.style.display = hasCompleted ? 'flex' : 'none';
     }
   }
 
@@ -291,12 +373,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 300);
   }
 
-  // Action: Clear All Tasks
-  function clearAllTasks() {
-    const allItems = todoList.querySelectorAll('.todo-item');
+  // Action: Clear Completed Tasks
+  function clearCompletedTasks() {
+    const completedItems = todoList.querySelectorAll('.todo-item.completed');
     
-    // Animate all items sliding out simultaneously
-    allItems.forEach((el, index) => {
+    // Animate completed items sliding out simultaneously
+    completedItems.forEach((el, index) => {
       setTimeout(() => {
         el.classList.add('slide-out');
       }, index * 40); // Slight stagger for delightful effect
@@ -304,12 +386,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Wait for animation to finish then clear memory and DOM
     setTimeout(() => {
-      tasks = [];
+      tasks = tasks.filter(task => !task.completed);
       Storage.set(tasks, () => {
-        todoList.innerHTML = '';
+        completedItems.forEach(el => el.remove());
         updateStats();
       });
-    }, (allItems.length * 40) + 300);
+    }, (completedItems.length * 40) + 300);
   }
 
   // Action: Save Drag & Drop Order
@@ -337,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
     todoInput.focus();
   });
 
-  clearAllBtn.addEventListener('click', clearAllTasks);
+  clearCompletedBtn.addEventListener('click', clearCompletedTasks);
 
   // Dragover event on the list container to calculate insertions in real-time
   todoList.addEventListener('dragover', (e) => {

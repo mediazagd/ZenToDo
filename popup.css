@@ -4,14 +4,21 @@
 
 /* Design Tokens & Variables */
 :root {
+  /* Default variables (Dark Theme) */
   --bg-deep: #0b0914;
   --bg-card: rgba(22, 19, 39, 0.7);
+  --bg-card-hover: rgba(22, 19, 39, 0.85);
+  --bg-card-completed: rgba(22, 19, 39, 0.4);
   --bg-input: rgba(255, 255, 255, 0.04);
+  --bg-input-focus: rgba(255, 255, 255, 0.06);
   --border-glass: rgba(255, 255, 255, 0.08);
   --border-focus: #8b5cf6;
+  --border-card-hover: rgba(139, 92, 246, 0.25);
+  --border-card-completed: rgba(255, 255, 255, 0.03);
   
   --primary-gradient: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
   --danger-gradient: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  --title-gradient: linear-gradient(135deg, #ffffff 0%, #d1d5db 100%);
   
   --text-primary: #f3f4f6;
   --text-secondary: #9ca3af;
@@ -24,6 +31,7 @@
   
   --shadow-neon: 0 0 20px rgba(139, 92, 246, 0.25);
   --shadow-neon-sm: 0 0 10px rgba(139, 92, 246, 0.15);
+  --shadow-checkbox-completed: 0 0 8px rgba(139, 92, 246, 0.4);
   
   --radius-lg: 16px;
   --radius-md: 12px;
@@ -32,6 +40,75 @@
   
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-fast: all 0.15s ease;
+
+  /* Feature properties */
+  --glow-opacity: 0.6;
+  --empty-glow-opacity: 0.2;
+  --radial-gradient-bg: radial-gradient(circle at top right, rgba(139, 92, 246, 0.08) 0%, rgba(59, 130, 246, 0.05) 40%, rgba(11, 9, 20, 0) 100%);
+  --scrollbar-track: rgba(255, 255, 255, 0.02);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+  --bg-deep: #f5f3ff;
+  --bg-card: rgba(255, 255, 255, 0.65);
+  --bg-card-hover: rgba(255, 255, 255, 0.85);
+  --bg-card-completed: rgba(255, 255, 255, 0.4);
+  --bg-input: rgba(0, 0, 0, 0.03);
+  --bg-input-focus: rgba(255, 255, 255, 0.8);
+  --border-glass: rgba(0, 0, 0, 0.06);
+  --border-focus: #8b5cf6;
+  --border-card-hover: rgba(139, 92, 246, 0.2);
+  --border-card-completed: rgba(0, 0, 0, 0.03);
+  
+  --title-gradient: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+  
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  
+  --shadow-neon: 0 10px 25px rgba(139, 92, 246, 0.08);
+  --shadow-neon-sm: 0 4px 12px rgba(139, 92, 246, 0.06);
+  --shadow-checkbox-completed: 0 0 6px rgba(139, 92, 246, 0.25);
+  
+  --glow-opacity: 0.35;
+  --empty-glow-opacity: 0.1;
+  --radial-gradient-bg: radial-gradient(circle at top right, rgba(139, 92, 246, 0.12) 0%, rgba(59, 130, 246, 0.08) 40%, rgba(245, 243, 255, 0) 100%);
+  --scrollbar-track: rgba(0, 0, 0, 0.02);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.1);
+}
+
+/* System-based Auto-detection */
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    --bg-deep: #f5f3ff;
+    --bg-card: rgba(255, 255, 255, 0.65);
+    --bg-card-hover: rgba(255, 255, 255, 0.85);
+    --bg-card-completed: rgba(255, 255, 255, 0.4);
+    --bg-input: rgba(0, 0, 0, 0.03);
+    --bg-input-focus: rgba(255, 255, 255, 0.8);
+    --border-glass: rgba(0, 0, 0, 0.06);
+    --border-focus: #8b5cf6;
+    --border-card-hover: rgba(139, 92, 246, 0.2);
+    --border-card-completed: rgba(0, 0, 0, 0.03);
+    
+    --title-gradient: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+    
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    
+    --shadow-neon: 0 10px 25px rgba(139, 92, 246, 0.08);
+    --shadow-neon-sm: 0 4px 12px rgba(139, 92, 246, 0.06);
+    --shadow-checkbox-completed: 0 0 6px rgba(139, 92, 246, 0.25);
+    
+    --glow-opacity: 0.35;
+    --empty-glow-opacity: 0.1;
+    --radial-gradient-bg: radial-gradient(circle at top right, rgba(139, 92, 246, 0.12) 0%, rgba(59, 130, 246, 0.08) 40%, rgba(245, 243, 255, 0) 100%);
+    --scrollbar-track: rgba(0, 0, 0, 0.02);
+    --scrollbar-thumb: rgba(0, 0, 0, 0.1);
+  }
 }
 
 /* Global Resets */
@@ -59,11 +136,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--scrollbar-thumb);
   border-radius: var(--radius-sm);
 }
 
@@ -76,7 +153,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 520px;
-  background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.08) 0%, rgba(59, 130, 246, 0.05) 40%, rgba(11, 9, 20, 0) 100%);
+  background: var(--radial-gradient-bg);
   padding: 24px;
   position: relative;
 }
@@ -85,8 +162,14 @@ body {
 .app-header {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
   margin-bottom: 24px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .logo-area {
@@ -105,7 +188,7 @@ body {
   background: var(--primary-gradient);
   border-radius: var(--radius-md);
   filter: blur(8px);
-  opacity: 0.6;
+  opacity: var(--glow-opacity);
 }
 
 .logo-icon {
@@ -119,7 +202,7 @@ body {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #ffffff 0%, #d1d5db 100%);
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -163,7 +246,7 @@ body {
 
 #todo-input:focus {
   border-color: var(--border-focus);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-input-focus);
   box-shadow: var(--shadow-neon-sm);
 }
 
@@ -225,9 +308,9 @@ body {
 }
 
 .todo-item:hover {
-  border-color: rgba(139, 92, 246, 0.25);
+  border-color: var(--border-card-hover);
   transform: translateY(-1px);
-  background: rgba(22, 19, 39, 0.85);
+  background: var(--bg-card-hover);
 }
 
 /* Drag and Drop Styles */
@@ -311,15 +394,15 @@ body {
 
 /* Task Completed States */
 .todo-item.completed {
-  border-color: rgba(255, 255, 255, 0.03);
-  background: rgba(22, 19, 39, 0.4);
+  border-color: var(--border-card-completed);
+  background: var(--bg-card-completed);
 }
 
 .todo-item.completed .custom-checkbox {
   background: var(--accent-purple);
   border-color: var(--accent-purple);
   color: #fff;
-  box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+  box-shadow: var(--shadow-checkbox-completed);
 }
 
 .todo-item.completed .todo-text {
@@ -373,7 +456,7 @@ body {
   background: var(--primary-gradient);
   border-radius: var(--radius-round);
   filter: blur(25px);
-  opacity: 0.2;
+  opacity: var(--empty-glow-opacity);
 }
 
 .empty-icon {
@@ -474,4 +557,52 @@ body {
 /* State Classes for Animating Out */
 .todo-item.slide-out {
   animation: slideOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* ==========================================================================
+   Theme Switcher & Premium Segmented Control Styles
+   ========================================================================== */
+.theme-switcher {
+  display: flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 3px;
+  backdrop-filter: blur(8px);
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: calc(var(--radius-sm) - 2px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  transition: var(--transition-fast);
+  outline: none;
+}
+
+.theme-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .theme-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.theme-btn.active {
+  background: var(--primary-gradient);
+  color: #ffffff !important;
+  box-shadow: var(--shadow-neon-sm);
+}
+
+.theme-btn:active {
+  transform: scale(0.9);
 }

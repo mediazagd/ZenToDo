@@ -19,14 +19,27 @@
   <div class="app-container">
     <!-- Header -->
     <header class="app-header">
-      <div class="logo-area">
-        <div class="logo-glow"></div>
-        <!-- <i class="fa-solid fa-square-check logo-icon"></i> -->
-        <img src="./icons/icon-32.png" class="logo-icon" alt="Task">
+      <div class="header-left">
+        <div class="logo-area">
+          <div class="logo-glow"></div>
+          <!-- <i class="fa-solid fa-square-check logo-icon"></i> -->
+          <img src="./icons/icon-32.png" class="logo-icon" alt="Task">
+        </div>
+        <div class="title-area">
+          <h1>ZenToDo</h1>
+          <p class="subtitle">Organiza tu día con calma</p>
+        </div>
       </div>
-      <div class="title-area">
-        <h1>ZenToDo</h1>
-        <p class="subtitle">Organiza tu día con calma</p>
+      <div class="theme-switcher" id="theme-switcher">
+        <button class="theme-btn" id="theme-btn-system" title="Tema del sistema" aria-label="Tema del sistema">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+        <button class="theme-btn" id="theme-btn-light" title="Tema claro" aria-label="Tema claro">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <button class="theme-btn" id="theme-btn-dark" title="Tema oscuro" aria-label="Tema oscuro">
+          <i class="fa-solid fa-moon"></i>
+        </button>
       </div>
     </header>
 
@@ -61,7 +74,7 @@
     <footer class="app-footer">
       <span class="stats-counter" id="stats-counter">0 pendientes</span>
       <button id="clear-all-btn" class="clear-all-btn">
-        <i class="fa-solid fa-broom"></i> Limpiar todo
+        <i class="fa-solid fa-broom"></i> Limpiar completadas
       </button>
     </footer>
   </div>

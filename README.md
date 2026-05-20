@@ -12,7 +12,7 @@
 *   **Microanimaciones Fluidas:**
     *   Entrada elástica (*bounce*) al añadir una tarea.
     *   Desplazamiento lateral (*slide-out*) al eliminar.
-    *   Efecto de barrido escalonado (*staggered broom-sweep*) al limpiar todas las tareas con un botón especial.
+    *   Efecto de barrido escalonado (*staggered broom-sweep*) al limpiar las tareas completadas con un botón especial.
 *   **Persistencia Robusta:**
     *   Uso nativo de `chrome.storage.local` para resguardar tus tareas en la nube local del navegador.
     *   **Fallback Inteligente a `localStorage`:** Si abres el archivo `popup.html` directamente en tu navegador (sin cargarlo como extensión), funcionará perfectamente de manera local. Esto facilita enormemente el desarrollo y las pruebas rápidas.
